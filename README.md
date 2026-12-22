@@ -44,7 +44,7 @@ Data siswa dimuat otomatis ke PostgreSQL dari `data/init.sql`, sedangkan `metaba
 ```
 streamlit run app.py
 ```
-Link prototype: Belum dideploy ke Streamlit Community Cloud. Setelah folder ini diunggah ke GitHub, pilih `app.py` sebagai entry point dan Python 3.12 sebagai versi Python.
+Link prototype: https://jaya-jaya-dropout-dashboard-dtef9omopqd2ac8mfmlofs.streamlit.app/
 
 ## Conclusion
 Persentase berikut dihitung dari seluruh 4.424 siswa (termasuk yang masih *Enrolled*), sama dengan dashboard.
