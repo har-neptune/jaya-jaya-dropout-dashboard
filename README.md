@@ -1,5 +1,8 @@
 # Proyek Akhir: Menyelesaikan Permasalahan Institusi Pendidikan
 
+- **Nama:** Muhtria Harlika
+- **Username Dicoding:** Muhtria_Harlika
+
 ## Business Understanding
 Jaya Jaya Institut berdiri sejak 2000 dan memiliki reputasi lulusan yang baik, tetapi angka dropout-nya tinggi.
 
@@ -23,7 +26,19 @@ pip install notebook
 ```
 
 ## Business Dashboard
-Dashboard merangkum 4.424 siswa, rata-rata Dropout (32,1%), distribusi status, serta dropout menurut kelancaran pembayaran, utang, beasiswa, gender, dan jumlah mata kuliah semester 2 yang lulus. [Lihat screenshot ringkasan](usernamekamu-dashboard.png). Laporan Looker Studio telah dibuat dan sumber CSV ditautkan. [Buka laporan](https://datastudio.google.com/reporting/b03586fa-5d88-4735-89fb-925c0988c989/page/nbwFG). Akses tautan diatur ke Unlisted (siapa pun yang memiliki tautan dapat melihat). Catatan: kanvas laporan masih perlu dilengkapi kartu dan grafik interaktif; PNG di atas adalah pratinjau ringkasan lokal.
+Dashboard dibuat dengan **Metabase** ("Student Performance Dashboard - Jaya Jaya Institut"). Isinya: total siswa, dropout rate, jumlah dropout, siswa aktif yang perlu perhatian (status Enrolled dengan maksimal 2 mata kuliah lulus di semester 2 atau pembayaran tidak lancar), distribusi status, serta dropout menurut capaian semester 2, pembayaran, utang, beasiswa, gender, usia, dan program studi.
+
+Screenshot: [Muhtria_Harlika-dashboard.png](Muhtria_Harlika-dashboard.png)
+
+Menjalankan dashboard (perlu Docker, dari folder proyek ini):
+```
+docker compose up -d
+```
+Buka http://localhost:3001 (tunggu sekitar 1-2 menit), lalu masuk dengan:
+- Email: `root@mail.com`
+- Password: `root123`
+
+Data siswa dimuat otomatis ke PostgreSQL dari `data/init.sql`, sedangkan `metabase.db.mv.db` berisi instance Metabase beserta dashboard.
 
 ## Menjalankan Sistem Machine Learning
 ```
@@ -32,10 +47,19 @@ streamlit run app.py
 Link prototype: Belum dideploy ke Streamlit Community Cloud. Setelah folder ini diunggah ke GitHub, pilih `app.py` sebagai entry point dan Python 3.12 sebagai versi Python.
 
 ## Conclusion
-- Dari 4.424 siswa, 32% dropout.
-- Di antara siswa lulus/dropout, dropout sangat tinggi pada yang menunggak biaya kuliah (94%) dan berutang (76%), serta lebih rendah pada penerima beasiswa (14%).
-- Siswa dropout rata-rata hanya lulus 1,94 mata kuliah di semester 2 (lulusan: 6,18).
-- Model Random Forest mencapai akurasi 92%, recall Dropout 90%, dan ROC AUC 0,97 pada data uji.
+Persentase berikut dihitung dari seluruh 4.424 siswa (termasuk yang masih *Enrolled*), sama dengan dashboard.
+
+**Faktor yang berkaitan dengan dropout**
+- Dropout keseluruhan 32,1% (1.421 siswa).
+- Capaian semester 2: dropout 83,6% pada siswa yang tidak lulus satu pun mata kuliah, dibanding 10,8% pada yang lulus 5-6.
+- Keuangan: dropout 86,6% jika biaya kuliah tidak lancar (lancar: 24,7%), 62,0% jika berutang (tidak: 28,3%), dan 12,2% pada penerima beasiswa (bukan penerima: 38,7%).
+- Profil: laki-laki 45,1% (perempuan 25,1%); usia daftar 26-35 tahun 57,6% (maksimal 20 tahun: 21,2%).
+
+Notebook membandingkan hanya siswa yang sudah lulus atau dropout, sehingga angkanya lebih tinggi (misalnya 94% untuk pembayaran tidak lancar).
+
+**Deteksi dini.** Model Random Forest mencapai akurasi 92%, recall Dropout 90%, dan ROC AUC 0,97 pada data uji. Model memakai nilai semester 1 dan 2, sehingga paling tepat dipakai setelah semester 2.
+
+**Pemantauan.** Dashboard menampilkan 206 siswa aktif yang perlu diperhatikan lebih dulu.
 
 Temuan ini menunjukkan hubungan, bukan sebab-akibat.
 
